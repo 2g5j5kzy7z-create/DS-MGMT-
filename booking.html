@@ -8,6 +8,33 @@
 .booking-page .feature-copy{max-width:780px;margin:0 auto}
 @media(max-width:720px){.booking-video-bg video{object-position:center center;opacity:.90}.booking-page .feature{padding:25px 20px}}
 @media(prefers-reduced-motion:reduce){.booking-video-bg video{display:none}}
+
+/* Leistungsbereiche ohne Karten/Kästen: abwechselnd links und rechts */
+.booking-page .feature, .touring-page .touring-feature{
+  display:block; width:100%; max-width:none; margin:18px 0 76px;
+  padding:0; background:transparent; border:0; box-shadow:none; backdrop-filter:none;
+}
+.booking-page .feature-copy, .touring-page .feature-copy{width:100%;max-width:none;margin:0 auto}
+.booking-page .feature-copy h2, .touring-page .feature-copy h2{
+  text-align:center; margin:0 0 30px; text-shadow:0 2px 14px rgba(0,0,0,.9)
+}
+.booking-page .services, .touring-page .services{width:100%;margin:0;padding:0;list-style:none}
+.booking-page .services li, .touring-page .services li{
+  width:min(48%,560px); padding:19px 0 20px; margin:0;
+  border:0; border-bottom:1px solid rgba(217,181,104,.34);
+  background:transparent; box-shadow:none; text-align:left;
+  text-shadow:0 2px 9px rgba(0,0,0,.95)
+}
+.booking-page .services li:nth-child(odd), .touring-page .services li:nth-child(odd){margin-right:auto}
+.booking-page .services li:nth-child(even), .touring-page .services li:nth-child(even){margin-left:auto;text-align:right}
+.booking-page .services strong, .touring-page .services strong{font-size:clamp(15px,1.7vw,18px);color:#f5d99e;margin-bottom:7px}
+.booking-page .services span, .touring-page .services span{font-size:14px;line-height:1.7;color:#f0e9dc}
+@media(max-width:720px){
+ .booking-page .feature, .touring-page .touring-feature{margin:8px 0 58px;padding:0}
+ .booking-page .services li, .touring-page .services li{width:88%;padding:16px 0 18px}
+ .booking-page .services li:nth-child(odd), .touring-page .services li:nth-child(odd){margin-left:0;margin-right:auto;text-align:left}
+ .booking-page .services li:nth-child(even), .touring-page .services li:nth-child(even){margin-left:auto;margin-right:0;text-align:right}
+}
 </style></head><body class="booking-page"><div class="booking-video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="DS-MGMT-Booking-Buehnenvideo.mp4" type="video/mp4"></video></div><div class="booking-shade" aria-hidden="true"></div><canvas id="sparkles"></canvas><div class="site"><header><a class="brand" href="index.html"><img src="ds-mgmt-logo.png" alt="DS MGMT Original-Logo"></a></header><nav><a class="" href="index.html">Home</a><a class="active" href="booking.html">Booking</a><a class="" href="touring.html">Touring</a></nav><main><section class="hero"><div class="eyebrow">Artist Management</div><h1>BOOKING</h1><p class="lead">Künstlerbooking und Betreuung von Veranstaltungsanfragen.</p><div class="goldline"></div><p class="intro">Von der ersten Anfrage bis zur bestätigten Show – persönlich, verbindlich und professionell koordiniert.</p></section><section class="feature"><div class="feature-copy"><h2>Unser Leistungsbereich</h2><ul class="services">
 <li><strong>Künstlerbooking</strong><span>Koordination und Betreuung von Künstlerbuchungen für Veranstaltungen und Tourneen.</span></li>
 <li><strong>Betreuung von Veranstaltungsanfragen</strong><span>Bearbeitung und Abstimmung eingehender Anfragen rund um Künstlerauftritte.</span></li>
