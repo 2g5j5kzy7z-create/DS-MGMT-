@@ -1,8 +1,15 @@
-DS MGMT – Website mit verlinkten Unterseiten
+DS MGMT – Website-Paket
 
-Enthalten: Startseite, Booking, Live und Touring. Die Navigation ist auf allen Seiten anklickbar.
-Die Startseiten-Logoanimation hat einen langsameren und abgeschwaechten Goldstrahl.
-Booking-Texte gemaess letzter Abstimmung.
+Enthalten:
+- index.html (Startseite mit HOME | BOOKING | TOURING und Impressum-Link)
+- booking.html
+- touring.html
+- impressum.html
+- style.css, stars.js und Bilddateien
 
-Bitte den gesamten Inhalt dieses ZIP-Archivs in das bestehende GitHub-Repository DS-MGMT- hochladen und vorhandene Dateien ersetzen.
-Das Booking-Buehnenmotiv ist aktuell ein Platzhalter; das gewuenschte Video wird im naechsten Schritt eingebaut.
+WICHTIG – Impressum:
+Die Impressumsseite enthält noch markierte Platzhalter. Vor Veröffentlichung müssen insbesondere die vollständige ladungsfähige Geschäftsanschrift und ggf. weitere zutreffende Unternehmens-/Steuerangaben ergänzt werden. Die Platzhalter dürfen nicht online stehen bleiben.
+
+Veröffentlichung:
+Alle Dateien im ZIP in das GitHub-Repository hochladen und vorhandene gleichnamige Dateien ersetzen. Die alte Datei live.html kann im Repository gelöscht werden, falls sie dort noch liegt.
+Die E-Mail-Adresse info@dsmgmt.de bleibt unverändert.

@@ -1,20 +1,89 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title>DS MGMT – Artist Management</title>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>DS MGMT – Artist Management</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000}body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(18px,4vh,42px) 14px 22px;color:#f7f2e8;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
-main{width:min(100%,900px);display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
-.stage{position:relative;width:min(100%,690px);aspect-ratio:1.15/1;overflow:hidden}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#000}
+body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:18px 12px 30px;color:#f7f2e8;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;overflow-y:auto}
+main{width:min(100%,820px);display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+.stage{position:relative;width:min(100%,760px);aspect-ratio:1/1;overflow:hidden}
 .logo-wrap{position:absolute;inset:0;opacity:0;animation:logoFade 4.8s ease-out .35s forwards,logoSway 7s ease-in-out 5.2s infinite alternate;transform-origin:center}
-.logo-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,219,135,.06) 41%,rgba(255,241,199,.30) 48%,rgba(255,214,133,.22) 51%,rgba(219,158,58,.08) 57%,transparent 68%);background-size:230% 100%;background-position:130% 0;-webkit-mask-image:url("ds-mgmt-logo.png");mask-image:url("ds-mgmt-logo.png");-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;opacity:0;filter:drop-shadow(0 0 3px rgba(245,198,105,.24));animation:goldShimmer 13s cubic-bezier(.42,0,.25,1) 1.25s 1 forwards}
+.logo-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,219,135,.10) 41%,rgba(255,241,199,.58) 48%,rgba(255,214,133,.42) 51%,rgba(219,158,58,.14) 57%,transparent 68%);background-size:230% 100%;background-position:130% 0; -webkit-mask-image:url("ds-mgmt-logo.png");mask-image:url("ds-mgmt-logo.png");-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;opacity:0;filter:drop-shadow(0 0 6px rgba(245,198,105,.42));animation:goldShimmer 10.5s cubic-bezier(.42,0,.25,1) 1.25s 1 forwards}
 .logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
-.main-nav{display:flex;gap:clamp(14px,4vw,48px);justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0 20px;padding:0 6px}.main-nav a{color:#d8c8a7;text-decoration:none;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(10px,1.8vw,13px);padding:8px 2px}.main-nav a:hover,.main-nav a[aria-current="page"]{color:#fff1c8;text-shadow:0 0 12px rgba(230,190,105,.42)}.main-nav .sep{color:#a67b36;opacity:.8;font-size:14px}
-.contact{display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;animation:contactFade 2.4s ease-out 3.8s forwards}.email{color:#e8c477;text-decoration:none;font-size:clamp(14px,2.2vw,18px);letter-spacing:.14em;padding:7px 12px}.email:hover{color:#fff1c8;text-shadow:0 0 15px rgba(230,190,105,.45)}.owner{color:rgba(245,242,235,.62);font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin-top:3px}
+.contact{margin-top:4px;display:flex;flex-direction:column;align-items:center;gap:13px;opacity:0;animation:contactFade 2.4s ease-out 3.8s forwards}
+.email{color:#e8c477;text-decoration:none;font-size:clamp(15px,2.4vw,19px);letter-spacing:.16em;padding:8px 12px}
+.email:hover{color:#fff1c8;text-shadow:0 0 15px rgba(230,190,105,.55)}
+.main-nav{display:flex;gap:clamp(18px,5vw,52px);justify-content:center;flex-wrap:wrap;margin-top:28px}.main-nav a{color:#d8c8a7;text-decoration:none;text-transform:uppercase;letter-spacing:.2em;font-size:11px}.main-nav a:hover{color:#fff1c8;text-shadow:0 0 12px rgba(230,190,105,.5)}
+.home-footer{margin-top:42px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:0;animation:contactFade 2.4s ease-out 4.2s forwards}.home-footer a{color:#a99a7c;text-decoration:none}.home-footer a:hover{color:#f4d99a;text-shadow:0 0 12px rgba(230,190,105,.5)}
 #sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0;animation:starsAppear 3.8s ease-out .2s forwards}
-@keyframes logoFade{0%{opacity:0}100%{opacity:1}}@keyframes goldShimmer{0%{background-position:130% 0;opacity:0}10%{opacity:.75}88%{opacity:.7}100%{background-position:-130% 0;opacity:0}}@keyframes logoSway{0%{transform:translateX(-3px) rotate(-.12deg)}100%{transform:translateX(3px) rotate(.12deg)}}@keyframes starsAppear{0%{opacity:0}100%{opacity:1}}@keyframes contactFade{0%{opacity:0}100%{opacity:1}}
-@media(max-width:520px){.stage{width:min(100%,520px);aspect-ratio:1/1}.main-nav{gap:12px;margin-top:0;margin-bottom:16px}.main-nav a{letter-spacing:.13em}.email{letter-spacing:.09em}}
+@keyframes logoFade{0%{opacity:0}100%{opacity:1}}
+@keyframes goldShimmer{0%{background-position:130% 0;opacity:0}10%{opacity:1}88%{opacity:.96}100%{background-position:-130% 0;opacity:0}}
+@keyframes logoSway{0%{transform:translateX(-3px) rotate(-.12deg)}100%{transform:translateX(3px) rotate(.12deg)}}
+@keyframes starsAppear{0%{opacity:0}100%{opacity:1}}
+@keyframes contactFade{0%{opacity:0}100%{opacity:1}}
+@media(max-width:520px){.email{letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){.logo-wrap,.contact{opacity:1;animation:none}.logo-wrap::after{display:none}#sparkles{display:none}}
-</style></head><body><canvas id="sparkles" aria-hidden="true"></canvas><main>
-<div class="stage"><div class="logo-wrap"><img class="logo" src="ds-mgmt-logo.png" alt="Originales DS MGMT Logo – Artist Management"></div></div>
-<nav class="main-nav" aria-label="Hauptnavigation"><a href="index.html" aria-current="page">Home</a><span class="sep">|</span><a href="booking.html">Booking</a><span class="sep">|</span><a href="live.html">Live</a><span class="sep">|</span><a href="touring.html">Touring</a></nav>
-<section class="contact"><a class="email" href="mailto:info@dsmgmt.de">info@dsmgmt.de</a><div class="owner">Inhaberin Dilara Schewe</div></section></main>
-<script>(()=>{const canvas=document.getElementById('sparkles');const ctx=canvas.getContext('2d');if(!ctx||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let w=0,h=0,dpr=1,stars=[];const rand=(a,b)=>a+Math.random()*(b-a);function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.max(125,Math.min(230,Math.round(w*h/6200)));stars=Array.from({length:count},()=>({x:rand(0,w),y:rand(0,h),r:rand(.8,2.1),phase:rand(0,Math.PI*2),speed:rand(.00065,.0018),base:rand(.10,.24),strength:rand(.62,.92),drift:rand(.10,.42),sway:rand(.25,1.1),twinkle:Math.random()>.43}));}function frame(t){ctx.clearRect(0,0,w,h);for(const s of stars){const wave=(Math.sin(t*s.speed+s.phase)+1)/2;const glow=Math.pow(wave,2.2);const alpha=s.base+glow*s.strength;s.y-=s.drift*.34;s.x+=Math.sin(t*.00035+s.phase)*s.sway*.025;if(s.y<-3){s.y=h+3;s.x=rand(0,w)}const radius=s.r+(s.twinkle?glow*1.35:glow*.45);ctx.beginPath();ctx.arc(s.x,s.y,radius,0,Math.PI*2);ctx.fillStyle=`rgba(248,211,145,${Math.min(alpha,.9)})`;ctx.fill();if(s.twinkle&&glow>.48){const a=(glow-.48)/.52;ctx.strokeStyle=`rgba(255,239,205,${a*.78})`;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(s.x-5.5,s.y);ctx.lineTo(s.x+5.5,s.y);ctx.moveTo(s.x,s.y-5.5);ctx.lineTo(s.x,s.y+5.5);ctx.stroke();}}requestAnimationFrame(frame);}resize();addEventListener('resize',resize);requestAnimationFrame(frame);})();</script></body></html>
+</style>
+</head>
+<body>
+<canvas id="sparkles" aria-hidden="true"></canvas>
+<main>
+ <div class="stage">
+  <div class="logo-wrap">
+   <img class="logo" src="ds-mgmt-logo.png" alt="DS MGMT – Artist Management">
+  </div>
+ </div>
+ <section class="contact">
+  <a class="email" href="mailto:info@dsmgmt.de">info@dsmgmt.de</a>
+ </section>
+ <nav class="main-nav"><a href="index.html">Home</a><a href="booking.html">Booking</a><a href="touring.html">Touring</a></nav>
+ <footer class="home-footer"><a href="impressum.html">Impressum</a></footer>
+</main>
+<script>
+(()=> {
+ const canvas=document.getElementById('sparkles');
+ const ctx=canvas.getContext('2d');
+ if(!ctx || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let w=0,h=0,dpr=1,stars=[];
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function resize(){
+  w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.max(125,Math.min(230,Math.round(w*h/6200)));
+  stars=Array.from({length:count},()=>({
+   x:rand(0,w),y:rand(0,h),r:rand(.8,2.1),
+   phase:rand(0,Math.PI*2),speed:rand(.00065,.0018),
+   base:rand(.10,.24),strength:rand(.62,.92),
+   drift:rand(.10,.42),sway:rand(.25,1.1),twinkle:Math.random()>.43
+  }));
+ }
+ function frame(t){
+  ctx.clearRect(0,0,w,h);
+  for(const s of stars){
+   const wave=(Math.sin(t*s.speed+s.phase)+1)/2;
+   const glow=Math.pow(wave,2.2);
+   const alpha=s.base+glow*s.strength;
+   s.y-=s.drift*.34;s.x+=Math.sin(t*.00035+s.phase)*s.sway*.025;
+   if(s.y<-3){s.y=h+3;s.x=rand(0,w)}
+   const radius=s.r+(s.twinkle?glow*1.35:glow*.45);
+   ctx.beginPath();ctx.arc(s.x,s.y,radius,0,Math.PI*2);
+   ctx.fillStyle=`rgba(248,211,145,${Math.min(alpha,.9)})`;ctx.fill();
+   if(s.twinkle&&glow>.48){
+    const a=(glow-.48)/.52;
+    ctx.strokeStyle=`rgba(255,239,205,${a*.78})`;ctx.lineWidth=.7;
+    ctx.beginPath();ctx.moveTo(s.x-5.5,s.y);ctx.lineTo(s.x+5.5,s.y);
+    ctx.moveTo(s.x,s.y-5.5);ctx.lineTo(s.x,s.y+5.5);ctx.stroke();
+   }
+  }
+  requestAnimationFrame(frame);
+ }
+ resize();addEventListener('resize',resize);requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
