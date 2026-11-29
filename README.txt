@@ -1,9 +1,11 @@
-DS MGMT – aktualisiertes Website-Komplettpaket
+DS MGMT – Website-Komplettpaket
 
-Enthalten: Startseite, Booking mit Bühnenhintergrund, Touring mit langsam und kontinuierlich durchs Bild fahrendem Nightliner, Original-Logo, goldene Sterne, Styles und aktualisiertes Impressum.
+Enthaltene Seiten: Startseite, Booking, Touring, Impressum, Datenschutzerklärung und Bildnachweise.
+Navigation: Home | Booking | Touring. Keine separate LIVE-Seite.
 
-Navigation: Home | Booking | Touring. Es gibt keine separate LIVE-Seite.
+BOOKING: Konzertbühnenvideo wurde heller und klarer abgestimmt; Künstler bleibt als nicht erkennbare Silhouette dargestellt.
+TOURING: Der Nightliner ist als deutlichere Seitenansicht mit Front, Heck und Rädern eingebunden. Zwei identische Bildläufe sorgen für eine kontinuierliche, lineare Bewegung von rechts nach links bzw. in der nahtlosen Schleife ohne sichtbaren Neustart. Goldene Sterne bleiben als eigene Ebene darüber sichtbar.
 
-Touring: Der Nightliner wird als vollständige Seitenansicht mit einer linearen CSS-Animation langsam von links nach rechts bewegt. Der Rücksprung erfolgt erst außerhalb des sichtbaren Bildbereichs.
+Rechtlicher Hinweis: Impressum und Datenschutzerklärung sind ein sorgfältig vorbereiteter Entwurf, aber keine anwaltliche Prüfung. Insbesondere muss vor Veröffentlichung geklärt sein, dass die c/o-Adresse von Autorenglück tatsächlich als ladungsfähige Anschrift/Impressumsanschrift verwendet werden darf und förmliche Zustellungen dort rechtssicher angenommen werden. Die Angaben zur Streitbeilegung beruhen auf der vom Betreiber mitgeteilten Beschäftigtenzahl von höchstens zehn Personen.
 
-Impressum: Eingetragen sind die vom Betreiber mitgeteilten c/o-Angaben von Autorenglück sowie die Kontakt-E-Mail und die inhaltlich verantwortliche Person. Vor Veröffentlichung bitte prüfen, dass der Autorenglück-Vertrag die Nutzung als ladungsfähige Geschäfts-/Impressumsanschrift und die Annahme förmlicher Zustellungen tatsächlich abdeckt.
+Die Datenschutzerklärung beschreibt GitHub Pages als Hostinganbieter. Bitte bei späteren Änderungen der Website (z. B. Einbindung von Google Maps, YouTube, Instagram-Feeds, Analytics, Kontaktformularen oder Cookies) erneut prüfen und ergänzen.

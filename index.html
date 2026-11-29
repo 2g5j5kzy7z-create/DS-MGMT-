@@ -17,14 +17,14 @@ main{width:min(100%,820px);display:flex;flex-direction:column;align-items:center
 .contact{margin-top:4px;display:flex;flex-direction:column;align-items:center;gap:13px;opacity:0;animation:contactFade 2.4s ease-out 3.8s forwards}
 .email{color:#e8c477;text-decoration:none;font-size:clamp(15px,2.4vw,19px);letter-spacing:.16em;padding:8px 12px}
 .email:hover{color:#fff1c8;text-shadow:0 0 15px rgba(230,190,105,.55)}
-.main-nav{display:flex;gap:clamp(18px,5vw,52px);justify-content:center;flex-wrap:wrap;margin-top:28px}.main-nav a{color:#d8c8a7;text-decoration:none;text-transform:uppercase;letter-spacing:.2em;font-size:11px}.main-nav a:hover{color:#fff1c8;text-shadow:0 0 12px rgba(230,190,105,.5)}
+.main-nav{opacity:0;animation:contactFade 1.4s ease-out 3.2s forwards;display:flex;gap:clamp(18px,5vw,52px);justify-content:center;flex-wrap:wrap;margin-top:28px}.main-nav a{color:#d8c8a7;text-decoration:none;text-transform:uppercase;letter-spacing:.2em;font-size:11px}.main-nav a:hover{color:#fff1c8;text-shadow:0 0 12px rgba(230,190,105,.5)}
 .home-footer{margin-top:42px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:0;animation:contactFade 2.4s ease-out 4.2s forwards}.home-footer a{color:#a99a7c;text-decoration:none}.home-footer a:hover{color:#f4d99a;text-shadow:0 0 12px rgba(230,190,105,.5)}
 #sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0;animation:starsAppear 3.8s ease-out .2s forwards}
 @keyframes logoFade{0%{opacity:0}100%{opacity:1}}
 @keyframes goldShimmer{0%{background-position:130% 0;opacity:0}10%{opacity:1}88%{opacity:.96}100%{background-position:-130% 0;opacity:0}}
 @keyframes logoSway{0%{transform:translateX(-3px) rotate(-.12deg)}100%{transform:translateX(3px) rotate(.12deg)}}
 @keyframes starsAppear{0%{opacity:0}100%{opacity:1}}
-@keyframes contactFade{0%{opacity:0}100%{opacity:1}}
+@keyframes contactFade{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
 @media(max-width:520px){.email{letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){.logo-wrap,.contact{opacity:1;animation:none}.logo-wrap::after{display:none}#sparkles{display:none}}
 </style>
@@ -41,7 +41,7 @@ main{width:min(100%,820px);display:flex;flex-direction:column;align-items:center
  <section class="contact">
   <a class="email" href="mailto:info@dsmgmt.de">info@dsmgmt.de</a>
  </section>
- <footer class="home-footer"><a href="impressum.html">Impressum</a></footer>
+ <footer class="home-footer"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="bildnachweise.html">Bildnachweise</a></footer>
 </main>
 <script>
 (()=> {
