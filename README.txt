@@ -1,15 +1,16 @@
-DS MGMT – Website-Paket
+DS MGMT – Website-Komplettpaket
 
 Enthalten:
-- index.html (Startseite mit HOME | BOOKING | TOURING und Impressum-Link)
+- index.html: Startseite mit Logo, Navigation HOME | BOOKING | TOURING, danach E-Mail und Impressum ganz unten
 - booking.html
-- touring.html
+- touring.html mit dunklem, automatisch laufendem Nightliner-Hintergrundvideo und goldenen Sternen
 - impressum.html
-- style.css, stars.js und Bilddateien
+- ds-mgmt-logo.png, style.css, stars.js und weitere benötigte Medien
+- DS-MGMT-Nightliner-Hintergrundvideo.mp4
 
 WICHTIG – Impressum:
-Die Impressumsseite enthält noch markierte Platzhalter. Vor Veröffentlichung müssen insbesondere die vollständige ladungsfähige Geschäftsanschrift und ggf. weitere zutreffende Unternehmens-/Steuerangaben ergänzt werden. Die Platzhalter dürfen nicht online stehen bleiben.
+Die Impressumsseite enthält noch markierte Platzhalter. Vor Veröffentlichung müssen insbesondere die vollständige ladungsfähige Geschäftsanschrift und ggf. weitere zutreffende Unternehmens-/Steuerangaben ergänzt werden. Platzhalter dürfen nicht online stehen bleiben.
 
 Veröffentlichung:
-Alle Dateien im ZIP in das GitHub-Repository hochladen und vorhandene gleichnamige Dateien ersetzen. Die alte Datei live.html kann im Repository gelöscht werden, falls sie dort noch liegt.
-Die E-Mail-Adresse info@dsmgmt.de bleibt unverändert.
+Alle Dateien aus diesem ZIP in das GitHub-Repository hochladen und gleichnamige Dateien ersetzen. Die alte Datei live.html kann im Repository gelöscht werden, falls sie dort noch vorhanden ist.
+E-Mail-Adresse: info@dsmgmt.de
