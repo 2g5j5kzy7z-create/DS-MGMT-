@@ -9,3 +9,5 @@ TOURING: Der Nightliner ist als deutlichere Seitenansicht mit Front, Heck und R�
 Rechtlicher Hinweis: Impressum und Datenschutzerklärung sind ein sorgfältig vorbereiteter Entwurf, aber keine anwaltliche Prüfung. Insbesondere muss vor Veröffentlichung geklärt sein, dass die c/o-Adresse von Autorenglück tatsächlich als ladungsfähige Anschrift/Impressumsanschrift verwendet werden darf und förmliche Zustellungen dort rechtssicher angenommen werden. Die Angaben zur Streitbeilegung beruhen auf der vom Betreiber mitgeteilten Beschäftigtenzahl von höchstens zehn Personen.
 
 Die Datenschutzerklärung beschreibt GitHub Pages als Hostinganbieter. Bitte bei späteren Änderungen der Website (z. B. Einbindung von Google Maps, YouTube, Instagram-Feeds, Analytics, Kontaktformularen oder Cookies) erneut prüfen und ergänzen.
+
+NEUE DESIGNANPASSUNG: Der Nightliner wurde etwas abgedunkelt (bei weiterhin gutem Kontrast). Die einzelnen Leistungspunkte auf BOOKING und TOURING sind nun größer und stehen jeweils in einem eigenen dezenten, dunkel-transparenten Rahmen mit feiner Goldkontur. Die Punkte wechseln weiterhin links und rechts und blenden nacheinander ein.
