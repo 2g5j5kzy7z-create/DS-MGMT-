@@ -1,11 +1,9 @@
-DS MGMT Website – Booking- und Touring-Version
+DS MGMT – aktualisiertes Website-Komplettpaket
 
-Enthalten:
-- Startseite mit HOME, BOOKING und TOURING
-- Booking-Seite mit Bühnen-Hintergrundvideo und nicht erkennbarem Künstler
-- Touring-Seite mit Nightliner-Hintergrundvideo
-- Impressum-Entwurf
-- Original-Logo, Goldstaub-/Sterneffekt und Styles
+Enthalten: Startseite, Booking mit Bühnenhintergrund, Touring mit langsam und kontinuierlich durchs Bild fahrendem Nightliner, Original-Logo, goldene Sterne, Styles und aktualisiertes Impressum.
 
-Eine separate LIVE-Seite ist nicht enthalten und wird nicht verlinkt.
-Die Videos laufen stumm in einer Schleife. Die Anschrift im Impressum ist weiterhin offen und muss vor einer rechtmäßigen Veröffentlichung ergänzt werden.
+Navigation: Home | Booking | Touring. Es gibt keine separate LIVE-Seite.
+
+Touring: Der Nightliner wird als vollständige Seitenansicht mit einer linearen CSS-Animation langsam von links nach rechts bewegt. Der Rücksprung erfolgt erst außerhalb des sichtbaren Bildbereichs.
+
+Impressum: Eingetragen sind die vom Betreiber mitgeteilten c/o-Angaben von Autorenglück sowie die Kontakt-E-Mail und die inhaltlich verantwortliche Person. Vor Veröffentlichung bitte prüfen, dass der Autorenglück-Vertrag die Nutzung als ladungsfähige Geschäfts-/Impressumsanschrift und die Annahme förmlicher Zustellungen tatsächlich abdeckt.
