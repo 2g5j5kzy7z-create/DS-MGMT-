@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DS MGMT – Artist Management. Booking, Live, Touring.">
+  <meta name="theme-color" content="#ffffff">
+  <title>DS MGMT | Artist Management</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 36px 22px;
+      background: #fff;
+      color: #171717;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    main {
+      width: min(100%, 720px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .logo {
+      display: block;
+      width: min(100%, 610px);
+      height: auto;
+      object-fit: contain;
+    }
+    .owner {
+      margin: clamp(24px, 5vw, 46px) 0 0;
+      font-size: clamp(17px, 2.8vw, 22px);
+      letter-spacing: .025em;
+      font-style: italic;
+    }
+    .rule {
+      width: min(62%, 310px);
+      height: 1px;
+      margin: 25px 0 22px;
+      border: 0;
+      background: linear-gradient(90deg, transparent, #b88a3b, #e0c17a, #b88a3b, transparent);
+    }
+    .email {
+      color: #171717;
+      text-decoration: none;
+      font-size: clamp(18px, 3.5vw, 27px);
+      letter-spacing: .015em;
+    }
+    .email:hover, .email:focus-visible {
+      color: #9a702c;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    /* Dezentes Einblenden beim Laden der Seite */
+    main > * {
+      opacity: 0;
+      animation: fade-in 1.15s ease-out forwards;
+    }
+    .logo { animation-delay: .12s; }
+    .owner { animation-delay: .8s; }
+    .rule { animation-delay: .95s; }
+    .email { animation-delay: 1.05s; }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main > * {
+        opacity: 1;
+        animation: none;
+        transform: none;
+      }
+    }
+    @media (max-width: 480px) {
+      body { padding: 26px 18px; }
+      .owner { margin-top: 20px; }
+      .rule { margin: 19px 0 17px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="ds-mgmt-logo.png" alt="DS MGMT – Artist Management, Booking, Live, Touring">
+    <a class="email" href="mailto:info@dsmgmt.de">info@dsmgmt.de</a>
+    <p class="owner">Inhaberin Dilara Schewe</p>
+  </main>
+</body>
+</html>
