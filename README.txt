@@ -9,7 +9,7 @@ Enthalten:
 - DS-MGMT-Nightliner-Hintergrundvideo.mp4
 
 WICHTIG – Impressum:
-Die Impressumsseite enthält noch markierte Platzhalter. Vor Veröffentlichung müssen insbesondere die vollständige ladungsfähige Geschäftsanschrift und ggf. weitere zutreffende Unternehmens-/Steuerangaben ergänzt werden. Platzhalter dürfen nicht online stehen bleiben.
+Die Impressumsseite wurde vorläufig aktualisiert: Inhaberin Dilara Schewe, E-Mail info@dsmgmt.de und verantwortlich für den Inhalt Dilara Schewe. Bei der Geschäftsanschrift steht derzeit „folgt“. Das ist nur ein Entwurfs-Platzhalter und kein vollständiges Impressum. Vor Veröffentlichung muss eine geeignete ladungsfähige Geschäftsanschrift ergänzt und geprüft werden. Eine Umsatzsteuer-ID-Zeile ist nicht enthalten. Die allgemeine Informationspflicht nach § 36 VSBG entfällt bei höchstens zehn Beschäftigten; bei einer konkreten, nicht beigelegten Verbraucherstreitigkeit kann § 37 VSBG dennoch relevant werden.
 
 Veröffentlichung:
 Alle Dateien aus diesem ZIP in das GitHub-Repository hochladen und gleichnamige Dateien ersetzen. Die alte Datei live.html kann im Repository gelöscht werden, falls sie dort noch vorhanden ist.
