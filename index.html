@@ -10,17 +10,20 @@
 html,body{margin:0;min-height:100%;background:#000}
 body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:18px 12px 30px;color:#f7f2e8;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
 main{width:min(100%,820px);display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
-.stage{position:relative;width:min(100%,760px);aspect-ratio:1/1}
-.logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:logoFade 5.5s ease-in-out .25s forwards}
+.stage{position:relative;width:min(100%,760px);aspect-ratio:1/1;overflow:hidden}
+.stage::after{content:"";position:absolute;top:-18%;left:-85%;width:155%;height:34%;pointer-events:none;transform:rotate(-18deg);background:linear-gradient(90deg,transparent 0%,rgba(255,235,190,0) 30%,rgba(255,238,198,.10) 43%,rgba(255,248,225,.62) 50%,rgba(231,184,99,.18) 57%,transparent 72%);filter:blur(7px);opacity:0;animation:logoBeam 2.8s ease-in-out 1.05s forwards}
+.logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:logoFade 4.8s ease-out .35s forwards}
 .contact{margin-top:4px;display:flex;flex-direction:column;align-items:center;gap:13px;opacity:0;animation:contactFade 2.4s ease-out 3.8s forwards}
 .email{color:#e8c477;text-decoration:none;font-size:clamp(15px,2.4vw,19px);letter-spacing:.16em;padding:8px 12px}
 .email:hover{color:#fff1c8;text-shadow:0 0 15px rgba(230,190,105,.55)}
 .owner{color:rgba(245,242,235,.82);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
-#sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0;animation:starsAppear 3.8s ease-out .2s forwards}
 @keyframes logoFade{0%{opacity:0}100%{opacity:1}}
+@keyframes logoBeam{0%{left:-85%;opacity:0}12%{opacity:.9}78%{opacity:.62}100%{left:115%;opacity:0}}
+@keyframes starsAppear{0%{opacity:0}100%{opacity:1}}
 @keyframes contactFade{0%{opacity:0}100%{opacity:1}}
 @media(max-width:520px){.email{letter-spacing:.1em}}
-@media(prefers-reduced-motion:reduce){.logo,.contact{opacity:1;animation:none}#sparkles{display:none}}
+@media(prefers-reduced-motion:reduce){.logo,.contact{opacity:1;animation:none}.stage::after{display:none}#sparkles{display:none}}
 </style>
 </head>
 <body>
@@ -45,12 +48,12 @@ main{width:min(100%,820px);display:flex;flex-direction:column;align-items:center
   w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=Math.max(360,Math.min(720,Math.round(w*h/2100)));
+  const count=Math.max(125,Math.min(230,Math.round(w*h/6200)));
   stars=Array.from({length:count},()=>({
-   x:rand(0,w),y:rand(0,h),r:rand(.55,1.8),
-   phase:rand(0,Math.PI*2),speed:rand(.00028,.00105),
-   base:rand(.12,.28),strength:rand(.35,.68),
-   drift:rand(.025,.16),twinkle:Math.random()>.68
+   x:rand(0,w),y:rand(0,h),r:rand(.8,2.1),
+   phase:rand(0,Math.PI*2),speed:rand(.00065,.0018),
+   base:rand(.10,.24),strength:rand(.62,.92),
+   drift:rand(.10,.42),sway:rand(.25,1.1),twinkle:Math.random()>.43
   }));
  }
  function frame(t){
@@ -59,16 +62,16 @@ main{width:min(100%,820px);display:flex;flex-direction:column;align-items:center
    const wave=(Math.sin(t*s.speed+s.phase)+1)/2;
    const glow=Math.pow(wave,2.2);
    const alpha=s.base+glow*s.strength;
-   s.y-=s.drift*.12;
+   s.y-=s.drift*.34;s.x+=Math.sin(t*.00035+s.phase)*s.sway*.025;
    if(s.y<-3){s.y=h+3;s.x=rand(0,w)}
-   const radius=s.r+(s.twinkle?glow*.85:glow*.25);
+   const radius=s.r+(s.twinkle?glow*1.35:glow*.45);
    ctx.beginPath();ctx.arc(s.x,s.y,radius,0,Math.PI*2);
    ctx.fillStyle=`rgba(248,211,145,${Math.min(alpha,.9)})`;ctx.fill();
-   if(s.twinkle&&glow>.68){
-    const a=(glow-.68)/.32;
+   if(s.twinkle&&glow>.48){
+    const a=(glow-.48)/.52;
     ctx.strokeStyle=`rgba(255,239,205,${a*.78})`;ctx.lineWidth=.7;
-    ctx.beginPath();ctx.moveTo(s.x-3.6,s.y);ctx.lineTo(s.x+3.6,s.y);
-    ctx.moveTo(s.x,s.y-3.6);ctx.lineTo(s.x,s.y+3.6);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(s.x-5.5,s.y);ctx.lineTo(s.x+5.5,s.y);
+    ctx.moveTo(s.x,s.y-5.5);ctx.lineTo(s.x,s.y+5.5);ctx.stroke();
    }
   }
   requestAnimationFrame(frame);
