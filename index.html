@@ -1,161 +1,50 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="DS MGMT – Artist Management. Booking | Live | Touring.">
-  <title>DS MGMT – Artist Management</title>
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: #000; }
-    body {
-      min-height: 100svh; display: flex; align-items: center; justify-content: center;
-      padding: 28px 18px 34px; color: #f7f4ed;
-      font-family: Arial, Helvetica, sans-serif;
-      overflow-x: hidden;
-    }
-    main {
-      width: min(100%, 820px); display: flex; flex-direction: column;
-      align-items: center; text-align: center;
-    }
-    .logo-stage {
-      position: relative; width: min(100%, 760px); aspect-ratio: 1 / 1;
-    }
-    .logo-stage img, .logo-stage canvas {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: contain;
-    }
-    .logo-stage img { opacity: 0; transition: opacity 1.1s ease; }
-    .logo-stage img.visible { opacity: 1; }
-    .logo-stage canvas { pointer-events: none; }
-    .contact {
-      margin-top: clamp(4px, 1.4vw, 14px);
-      display: flex; flex-direction: column; align-items: center; gap: 13px;
-      opacity: 0; transform: translateY(8px);
-      transition: opacity 1.2s ease, transform 1.2s ease;
-    }
-    .contact.visible { opacity: 1; transform: translateY(0); }
-    .email {
-      color: #e8c477; text-decoration: none; font-size: clamp(15px, 2.4vw, 19px);
-      letter-spacing: .16em; padding: 8px 12px;
-      transition: color .2s ease, text-shadow .2s ease;
-    }
-    .email:hover, .email:focus-visible {
-      color: #fff1c8; text-shadow: 0 0 14px rgba(230,190,105,.55);
-      outline: none;
-    }
-    .owner {
-      color: rgba(245,242,235,.78); font-size: 12px;
-      letter-spacing: .18em; text-transform: uppercase;
-    }
-    @media (max-width: 520px) {
-      body { padding: 18px 10px 28px; }
-      .logo-stage { width: 100%; }
-      .email { letter-spacing: .1em; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .logo-stage img { opacity: 1; }
-      .contact { opacity: 1; transform: none; }
-      canvas { display: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>DS MGMT – Artist Management</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000}
+body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:20px 12px 30px;color:#f7f2e8;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+main{width:min(100%,820px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.stage{position:relative;width:min(100%,760px);aspect-ratio:1/1;isolation:isolate}
+.logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.985);filter:drop-shadow(0 0 0 rgba(230,190,105,0));animation:logoIn 1.8s ease-out 1.1s forwards,breath 8s ease-in-out 3s infinite}
+.stage:before{content:"";position:absolute;z-index:2;inset:7% 0;pointer-events:none;background:linear-gradient(112deg,transparent 37%,rgba(255,255,255,0) 43%,rgba(255,242,201,.12) 47%,rgba(255,255,255,.92) 49%,rgba(255,222,145,.48) 50%,rgba(255,255,255,.08) 53%,transparent 60%);transform:translateX(-150%) skewX(-12deg);mix-blend-mode:screen;animation:heroGlint 1.7s cubic-bezier(.2,.7,.2,1) 1.55s forwards}
+.stage:after{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(219,177,91,.08),transparent 58%);opacity:0;animation:softPulse 7s ease-in-out 3.4s infinite}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.contact{margin-top:clamp(2px,1vw,12px);display:flex;flex-direction:column;align-items:center;gap:13px;opacity:0;transform:translateY(8px);animation:contactIn 1.3s ease 2.45s forwards}
+.email{color:#e8c477;text-decoration:none;font-size:clamp(15px,2.4vw,19px);letter-spacing:.16em;padding:8px 12px;transition:text-shadow .4s ease,color .4s ease}
+.email:hover{color:#fff1c8;text-shadow:0 0 16px rgba(230,190,105,.65)}
+.owner{color:rgba(245,242,235,.78);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+@keyframes logoIn{to{opacity:1;transform:scale(1);filter:drop-shadow(0 0 12px rgba(230,190,105,.13))}}
+@keyframes heroGlint{0%{transform:translateX(-150%) skewX(-12deg);opacity:0}12%{opacity:1}78%{opacity:.9}100%{transform:translateX(150%) skewX(-12deg);opacity:0}}
+@keyframes breath{0%,100%{filter:drop-shadow(0 0 8px rgba(230,190,105,.07))}50%{filter:drop-shadow(0 0 15px rgba(230,190,105,.19))}}
+@keyframes softPulse{0%,100%{opacity:.12}50%{opacity:.55}}
+@keyframes contactIn{to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.email{letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.logo{opacity:1;transform:none;animation:none}.stage:before,.stage:after{display:none}.contact{opacity:1;transform:none;animation:none}}
+</style>
 </head>
 <body>
-  <main>
-    <div class="logo-stage" aria-label="DS MGMT – Artist Management, Booking, Live, Touring">
-      <img id="logo" src="ds-mgmt-logo.png" alt="DS MGMT – Artist Management. Booking, Live, Touring.">
-      <canvas id="dust" aria-hidden="true"></canvas>
-    </div>
-    <section class="contact">
-      <a class="email" href="mailto:info@dsmgmt.de">info@dsmgmt.de</a>
-      <div class="owner">Inhaberin Dilara Schewe</div>
-    </section>
-  </main>
-  <script>
-    (() => {
-      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const logo = document.getElementById('logo');
-      const canvas = document.getElementById('dust');
-      const ctx = canvas.getContext('2d');
-      const contact = document.querySelector('.contact');
-      if (reduce) { contact.classList.add('visible'); return; }
-
-      const image = new Image();
-      image.src = 'ds-mgmt-logo.png';
-
-      image.onload = () => {
-        const box = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(box.width * dpr);
-        canvas.height = Math.round(box.height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const w = box.width, h = box.height;
-        const off = document.createElement('canvas');
-        off.width = 300; off.height = 300;
-        const octx = off.getContext('2d', { willReadFrequently: true });
-        octx.drawImage(image, 0, 0, 300, 300);
-        const pixels = octx.getImageData(0, 0, 300, 300).data;
-        const points = [];
-        for (let y = 0; y < 300; y += 2) {
-          for (let x = 0; x < 300; x += 2) {
-            const i = (y * 300 + x) * 4;
-            const r = pixels[i], g = pixels[i+1], b = pixels[i+2];
-            const brightness = (r + g + b) / 3;
-            if (brightness > 68) {
-              points.push({
-                x: x / 300 * w, y: y / 300 * h,
-                c: `rgba(${Math.min(255,r+25)},${Math.min(255,g+18)},${Math.min(255,b+5)},.94)`,
-                s: .55 + Math.random() * 1.15,
-                a: Math.random() * Math.PI * 2,
-                drift: 18 + Math.random() * 95
-              });
-            }
-          }
-        }
-        // Keep the particle count light enough for mobile Safari.
-        const chosen = points.length > 4200
-          ? points.filter((_, i) => i % Math.ceil(points.length / 4200) === 0)
-          : points;
-        const start = performance.now() + 350;
-        const duration = 4400;
-
-        function frame(now) {
-          const t = Math.max(0, Math.min(1, (now - start) / duration));
-          ctx.clearRect(0, 0, w, h);
-          for (const p of chosen) {
-            const ease = t * t * (3 - 2 * t);
-            const sx = p.x + Math.cos(p.a) * p.drift * (1 - ease);
-            const sy = p.y + Math.sin(p.a) * p.drift * (1 - ease);
-            const x = sx + (p.x - sx) * ease;
-            const y = sy + (p.y - sy) * ease;
-            const alpha = .18 + .82 * Math.min(1, t * 1.8);
-            ctx.globalAlpha = alpha;
-            ctx.fillStyle = p.c;
-            ctx.beginPath();
-            ctx.arc(x, y, p.s * (0.65 + ease * .35), 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.globalAlpha = 1;
-          if (t < 1) requestAnimationFrame(frame);
-          else {
-            setTimeout(() => {
-              logo.classList.add('visible');
-              canvas.style.transition = 'opacity 1.2s ease';
-              canvas.style.opacity = '0';
-              contact.classList.add('visible');
-            }, 180);
-          }
-        }
-        requestAnimationFrame(frame);
-      };
-      image.onerror = () => {
-        logo.classList.add('visible');
-        contact.classList.add('visible');
-      };
-    })();
-  </script>
-</body>
-</html>
+<main>
+ <div class="stage">
+  <img class="logo" src="ds-mgmt-logo.png" alt="DS MGMT – Artist Management. Booking, Live, Touring.">
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+ </div>
+ <section class="contact">
+  <a class="email" href="mailto:info@dsmgmt.de">info@dsmgmt.de</a>
+  <div class="owner">Inhaberin Dilara Schewe</div>
+ </section>
+</main>
+<script>
+(()=>{const c=document.getElementById('sparkles'),ctx=c.getContext('2d');if(!ctx)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)return;
+let w,h,dots=[];
+function resize(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0);dots=Array.from({length:42},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.05,a:.12+Math.random()*.38,s:.08+Math.random()*.22,p:Math.random()*6.28}))}
+function draw(t){ctx.clearRect(0,0,w,h);for(const q of dots){q.y-=q.s*.18;q.x+=Math.sin(t*.00035+q.p)*.12;if(q.y<0)q.y=h;const tw=.65+.35*Math.sin(t*.001+q.p);ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,Math.PI*2);ctx.fillStyle=`rgba(245,207,130,${q.a*tw})`;ctx.fill();if(q.r>1&&tw>.94){ctx.strokeStyle=`rgba(255,236,190,${q.a*.55})`;ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(q.x-2.5,q.y);ctx.lineTo(q.x+2.5,q.y);ctx.moveTo(q.x,q.y-2.5);ctx.lineTo(q.x,q.y+2.5);ctx.stroke()}}requestAnimationFrame(draw)}
+resize();addEventListener('resize',resize);requestAnimationFrame(draw);
+})();
+</script>
+</body></html>
