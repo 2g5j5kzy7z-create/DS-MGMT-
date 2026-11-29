@@ -11,11 +11,11 @@ html,body{margin:0;min-height:100%;background:#000}
 body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:18px 12px 30px;color:#f7f2e8;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
 main{width:min(100%,820px);display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
 .stage{position:relative;width:min(100%,760px);aspect-ratio:1/1}
-.logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:logoFade 4.8s ease-out .35s forwards}
-.contact{margin-top:4px;display:flex;flex-direction:column;align-items:center;gap:13px;opacity:0;animation:contactFade 2.2s ease-out 3.2s forwards}
+.logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:logoFade 5.5s ease-in-out .25s forwards}
+.contact{margin-top:4px;display:flex;flex-direction:column;align-items:center;gap:13px;opacity:0;animation:contactFade 2.4s ease-out 3.8s forwards}
 .email{color:#e8c477;text-decoration:none;font-size:clamp(15px,2.4vw,19px);letter-spacing:.16em;padding:8px 12px}
-.email:hover{color:#fff1c8;text-shadow:0 0 14px rgba(230,190,105,.45)}
-.owner{color:rgba(245,242,235,.78);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.email:hover{color:#fff1c8;text-shadow:0 0 15px rgba(230,190,105,.55)}
+.owner{color:rgba(245,242,235,.82);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 #sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 @keyframes logoFade{0%{opacity:0}100%{opacity:1}}
 @keyframes contactFade{0%{opacity:0}100%{opacity:1}}
@@ -45,32 +45,30 @@ main{width:min(100%,820px);display:flex;flex-direction:column;align-items:center
   w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  const count=Math.max(190,Math.min(390,Math.round(w*h/3900)));
+  const count=Math.max(360,Math.min(720,Math.round(w*h/2100)));
   stars=Array.from({length:count},()=>({
-   x:rand(0,w),y:rand(0,h),r:rand(.45,1.55),
-   phase:rand(0,Math.PI*2),speed:rand(.00022,.0007),
-   base:rand(.08,.30),strength:rand(.18,.62),
-   drift:rand(.025,.12),twinkle:Math.random()>.82
+   x:rand(0,w),y:rand(0,h),r:rand(.55,1.8),
+   phase:rand(0,Math.PI*2),speed:rand(.00028,.00105),
+   base:rand(.12,.28),strength:rand(.35,.68),
+   drift:rand(.025,.16),twinkle:Math.random()>.68
   }));
  }
  function frame(t){
   ctx.clearRect(0,0,w,h);
   for(const s of stars){
    const wave=(Math.sin(t*s.speed+s.phase)+1)/2;
-   const glow=Math.pow(wave,3);
+   const glow=Math.pow(wave,2.2);
    const alpha=s.base+glow*s.strength;
    s.y-=s.drift*.12;
    if(s.y<-3){s.y=h+3;s.x=rand(0,w)}
-   ctx.beginPath();
-   ctx.arc(s.x,s.y,s.r+(s.twinkle?glow*.55:0),0,Math.PI*2);
-   ctx.fillStyle=`rgba(244,207,139,${Math.min(alpha,.82)})`;
-   ctx.fill();
-   if(s.twinkle&&glow>.82){
-    const a=(glow-.82)*2.5;
-    ctx.strokeStyle=`rgba(255,235,194,${a*.55})`;
-    ctx.lineWidth=.55;
-    ctx.beginPath();ctx.moveTo(s.x-2.8,s.y);ctx.lineTo(s.x+2.8,s.y);
-    ctx.moveTo(s.x,s.y-2.8);ctx.lineTo(s.x,s.y+2.8);ctx.stroke();
+   const radius=s.r+(s.twinkle?glow*.85:glow*.25);
+   ctx.beginPath();ctx.arc(s.x,s.y,radius,0,Math.PI*2);
+   ctx.fillStyle=`rgba(248,211,145,${Math.min(alpha,.9)})`;ctx.fill();
+   if(s.twinkle&&glow>.68){
+    const a=(glow-.68)/.32;
+    ctx.strokeStyle=`rgba(255,239,205,${a*.78})`;ctx.lineWidth=.7;
+    ctx.beginPath();ctx.moveTo(s.x-3.6,s.y);ctx.lineTo(s.x+3.6,s.y);
+    ctx.moveTo(s.x,s.y-3.6);ctx.lineTo(s.x,s.y+3.6);ctx.stroke();
    }
   }
   requestAnimationFrame(frame);
