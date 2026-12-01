@@ -1,13 +1,24 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Booking | DS MGMT</title><link rel="stylesheet" href="style.css"><style>
 .booking-page{position:relative;isolation:isolate;background:#020202;overflow-x:hidden}
-.booking-video-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#030303}
-.booking-video-bg video{width:100%;height:100%;object-fit:cover;object-position:center center;opacity:1;filter:brightness(1.08) saturate(1.16) contrast(1.10)}
+.booking-video-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:#030303 url('booking-stage-klar.jpg') center 46%/cover no-repeat}
+.booking-video-bg:after{content:"";position:absolute;inset:-12%;
+  background:
+    linear-gradient(112deg,transparent 28%,rgba(255,205,125,.10) 38%,transparent 48%),
+    linear-gradient(76deg,transparent 46%,rgba(255,226,174,.09) 54%,transparent 62%),
+    radial-gradient(ellipse at 22% 20%,rgba(255,190,95,.12),transparent 30%),
+    radial-gradient(ellipse at 78% 24%,rgba(255,205,125,.10),transparent 32%);
+  mix-blend-mode:screen;opacity:.82;transform:translateX(-1.5%) scale(1.02);
+  animation:bookingLightDrift 18s ease-in-out infinite alternate}
+@keyframes bookingLightDrift{0%{transform:translateX(-1.5%) translateY(0) scale(1.02);opacity:.68}
+  50%{transform:translateX(1.5%) translateY(-.5%) scale(1.035);opacity:.92}
+  100%{transform:translateX(-.5%) translateY(.5%) scale(1.02);opacity:.76}}
 .booking-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.08) 48%,rgba(0,0,0,.22)),linear-gradient(0deg,rgba(0,0,0,.40),rgba(0,0,0,.02) 50%,rgba(0,0,0,.12))}
 .booking-page #sparkles{z-index:2;opacity:.78}.booking-page .site{z-index:3}
 .booking-page .feature{display:block;max-width:900px;margin:10px auto 76px;padding:34px clamp(22px,5vw,56px);background:rgba(0,0,0,.56);border:1px solid rgba(217,181,104,.23);box-shadow:0 15px 65px rgba(0,0,0,.34);backdrop-filter:blur(1.5px)}
 .booking-page .feature-copy{max-width:780px;margin:0 auto}
 @media(max-width:720px){.booking-video-bg video{object-position:center center;opacity:.98}.booking-page .feature{padding:25px 20px}}
-@media(prefers-reduced-motion:reduce){.booking-video-bg video{display:none}}
+@media(prefers-reduced-motion:reduce){.booking-video-bg:after{animation:none}}
 
 /* Leistungsbereiche: größere, einzeln gerahmte Felder im Wechsel links und rechts */
 .booking-page .feature, .touring-page .touring-feature{
@@ -97,7 +108,7 @@
  .booking-page .partnership-contact{flex-direction:column;align-items:center;gap:12px}
 }
 
-</style></head><body class="booking-page"><div class="booking-video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="DS-MGMT-Booking-Buehnenvideo.mp4" type="video/mp4"></video></div><div class="booking-shade" aria-hidden="true"></div><canvas id="sparkles"></canvas><div class="site"><header><a class="brand" href="index.html"><img src="ds-mgmt-logo.png" alt="DS MGMT Original-Logo"></a></header><nav><a class="" href="index.html">Home</a><a class="active" href="booking.html">Booking</a><a class="" href="touring.html">Touring</a></nav><main><section class="hero"><div class="eyebrow">Artist Management</div><h1>BOOKING</h1><p class="lead">Künstlerbooking und Betreuung von Veranstaltungsanfragen.</p><div class="goldline"></div><p class="intro">Von der ersten Anfrage bis zur bestätigten Show – persönlich, verbindlich und professionell koordiniert.</p></section><section class="feature"><div class="feature-copy"><h2>Unser Leistungsbereich</h2><ul class="services">
+</style></head><body class="booking-page"><div class="booking-video-bg" aria-hidden="true"></div><div class="booking-shade" aria-hidden="true"></div><canvas id="sparkles"></canvas><div class="site"><header><a class="brand" href="index.html"><img src="ds-mgmt-logo.png" alt="DS MGMT Original-Logo"></a></header><nav><a class="" href="index.html">Home</a><a class="active" href="booking.html">Booking</a><a class="" href="touring.html">Touring</a></nav><main><section class="hero"><div class="eyebrow">Artist Management</div><h1>BOOKING</h1><p class="lead">Künstlerbooking und Betreuung von Veranstaltungsanfragen.</p><div class="goldline"></div><p class="intro">Von der ersten Anfrage bis zur bestätigten Show – persönlich, verbindlich und professionell koordiniert.</p></section><section class="feature"><div class="feature-copy"><h2>Unser Leistungsbereich</h2><ul class="services">
 <li><strong>Künstlerbooking</strong><span>Koordination und Betreuung von Künstlerbuchungen für Veranstaltungen und Tourneen.</span></li>
 <li><strong>Betreuung von Veranstaltungsanfragen</strong><span>Bearbeitung und Abstimmung eingehender Anfragen rund um Künstlerauftritte.</span></li>
 <li><strong>Angebotserstellung & Vertragsverhandlungen</strong><span>Erstellung von Angeboten und Abstimmung der vertraglichen Vereinbarungen.</span></li>
@@ -112,7 +123,7 @@
       <img src="ds-mgmt-logo.png" alt="DS MGMT">
     </a>
     <span class="partner-divider" aria-hidden="true"></span>
-    <a class="partner-logo flymusic-partner-logo" href="https://flymusicgermany.de" target="_blank" rel="noopener noreferrer" aria-label="FlyMusic Germany Website">
+    <a class="partner-logo flymusic-partner-logo" href="https://www.flymusicgermany.de" target="_blank" rel="noopener noreferrer" aria-label="FlyMusic Germany Website">
       <img src="flymusic-logo.png" alt="FlyMusic">
     </a>
   </div>
@@ -122,7 +133,7 @@
     <p>Diese besondere Nähe zur Künstlerwelt schafft eine Zusammenarbeit auf Augenhöhe. Durch den direkten Austausch und das Verständnis für die Wünsche und Bedürfnisse von Künstlern gestalten wir Booking mit einem besonderen Blick für beide Seiten – professionell, persönlich und nah an der Praxis.</p>
   </div>
   <div class="partnership-contact">
-    <a href="https://flymusicgermany.de" target="_blank" rel="noopener noreferrer">flymusicgermany.de</a>
+    <a href="https://www.flymusicgermany.de" target="_blank" rel="noopener noreferrer">www.flymusicgermany.de</a>
     <a href="mailto:info@flymusicgermany.de">info@flymusicgermany.de</a>
   </div>
 </section>
