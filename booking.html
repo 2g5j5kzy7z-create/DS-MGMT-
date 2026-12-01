@@ -97,7 +97,16 @@
  .booking-page .partnership-contact{flex-direction:column;align-items:center;gap:12px}
 }
 
-</style></head><body class="booking-page"><div class="booking-video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="DS-MGMT-Booking-Buehnenvideo.mp4" type="video/mp4"></video></div><div class="booking-shade" aria-hidden="true"></div><canvas id="sparkles"></canvas><div class="site"><header><a class="brand" href="index.html"><img src="ds-mgmt-logo.png" alt="DS MGMT Original-Logo"></a></header><nav><a class="" href="index.html">Home</a><a class="active" href="booking.html">Booking</a><a class="" href="touring.html">Touring</a><a href="management.html">Management</a></nav><main><section class="hero"><div class="eyebrow">Artist Management</div><h1>BOOKING</h1><p class="lead">Künstlerbooking und Betreuung von Veranstaltungsanfragen.</p><div class="goldline"></div><p class="intro">Von der ersten Anfrage bis zur bestätigten Show – persönlich, verbindlich und professionell koordiniert.</p></section><section class="feature"><div class="feature-copy"><h2>Unser Leistungsbereich</h2><ul class="services">
+
+/* BOOKING: das abgestimmte klare Bühnenmotiv – ausschließlich die Bühne, ohne Künstler; dezente Lichtbewegung */
+.booking-stage-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#030303}
+.booking-stage-bg img{width:100%;height:100%;object-fit:cover;object-position:center center;opacity:.92;filter:brightness(.88) saturate(1.05);transform:scale(1.025)}
+.booking-stage-bg:after{content:"";position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 35%,rgba(244,205,137,.055) 47%,rgba(255,226,173,.12) 50%,rgba(244,205,137,.045) 53%,transparent 65%);mix-blend-mode:screen;animation:bookingRay 18s ease-in-out infinite alternate}
+@keyframes bookingRay{from{transform:translateX(-5%) rotate(-2deg);opacity:.48}to{transform:translateX(5%) rotate(2deg);opacity:.82}}
+@media(max-width:720px){.booking-stage-bg img{object-position:center center;opacity:.88}}
+@media(prefers-reduced-motion:reduce){.booking-stage-bg:after{animation:none}}
+
+</style></head><body class="booking-page"><div class="booking-stage-bg" aria-hidden="true"><img src="booking-stage-klar.jpg" alt=""></div><div class="booking-shade" aria-hidden="true"></div><canvas id="sparkles"></canvas><div class="site"><header><a class="brand" href="index.html"><img src="ds-mgmt-logo.png" alt="DS MGMT Original-Logo"></a></header><nav><a class="" href="index.html">Home</a><a class="active" href="booking.html">Booking</a><a class="" href="touring.html">Touring</a><a href="management.html">Management</a></nav><main><section class="hero"><div class="eyebrow">Artist Management</div><h1>BOOKING</h1><p class="lead">Künstlerbooking und Betreuung von Veranstaltungsanfragen.</p><div class="goldline"></div><p class="intro">Von der ersten Anfrage bis zur bestätigten Show – persönlich, verbindlich und professionell koordiniert.</p></section><section class="feature"><div class="feature-copy"><h2>Unser Leistungsbereich</h2><ul class="services">
 <li><strong>Künstlerbooking</strong><span>Koordination und Betreuung von Künstlerbuchungen für Veranstaltungen und Tourneen.</span></li>
 <li><strong>Betreuung von Veranstaltungsanfragen</strong><span>Bearbeitung und Abstimmung eingehender Anfragen rund um Künstlerauftritte.</span></li>
 <li><strong>Angebotserstellung & Vertragsverhandlungen</strong><span>Erstellung von Angeboten und Abstimmung der vertraglichen Vereinbarungen.</span></li>

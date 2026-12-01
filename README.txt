@@ -13,3 +13,5 @@ Die Datenschutzerklärung beschreibt GitHub Pages als Hostinganbieter. Bitte bei
 NEUE DESIGNANPASSUNG: Der Nightliner wurde etwas abgedunkelt (bei weiterhin gutem Kontrast). Die einzelnen Leistungspunkte auf BOOKING und TOURING sind nun größer und stehen jeweils in einem eigenen dezenten, dunkel-transparenten Rahmen mit feiner Goldkontur. Die Punkte wechseln weiterhin links und rechts und blenden nacheinander ein.
 
 Neue Seite MANAGEMENT: management.html. Navigation umfasst Home, Booking, Touring und Management. Die Management-Leistungsbereiche lassen sich einzeln aufklappen. FlyMusic-Partnerschaft ist auf Booking und Touring mit jeweils eigener Beschreibung eingebunden.
+
+HINTERGRUND-KORREKTUR: Der vorhandene Booking-Buehnenhintergrund (Video) bleibt unveraendert erhalten. Der Management-Lounge-Hintergrund ist jetzt durch eine sanftere Abdunklung deutlich sichtbarer, waehrend die Textbereiche lesbar bleiben.
