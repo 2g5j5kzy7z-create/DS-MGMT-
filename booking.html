@@ -1,0 +1,139 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Booking | DS MGMT</title><link rel="stylesheet" href="style.css"><style>
+.booking-page{position:relative;isolation:isolate;background:#020202;overflow-x:hidden}
+.booking-video-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#030303}
+.booking-video-bg video{width:100%;height:100%;object-fit:cover;object-position:center center;opacity:1;filter:brightness(1.08) saturate(1.16) contrast(1.10)}
+.booking-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.08) 48%,rgba(0,0,0,.22)),linear-gradient(0deg,rgba(0,0,0,.40),rgba(0,0,0,.02) 50%,rgba(0,0,0,.12))}
+.booking-page #sparkles{z-index:2;opacity:.78}.booking-page .site{z-index:3}
+.booking-page .feature{display:block;max-width:900px;margin:10px auto 76px;padding:34px clamp(22px,5vw,56px);background:rgba(0,0,0,.56);border:1px solid rgba(217,181,104,.23);box-shadow:0 15px 65px rgba(0,0,0,.34);backdrop-filter:blur(1.5px)}
+.booking-page .feature-copy{max-width:780px;margin:0 auto}
+@media(max-width:720px){.booking-video-bg video{object-position:center center;opacity:.98}.booking-page .feature{padding:25px 20px}}
+@media(prefers-reduced-motion:reduce){.booking-video-bg video{display:none}}
+
+/* Leistungsbereiche: größere, einzeln gerahmte Felder im Wechsel links und rechts */
+.booking-page .feature, .touring-page .touring-feature{
+  display:block; width:100%; max-width:none; margin:18px 0 76px;
+  padding:0; background:transparent; border:0; box-shadow:none; backdrop-filter:none;
+}
+.booking-page .feature-copy, .touring-page .feature-copy{width:100%;max-width:none;margin:0 auto}
+.booking-page .feature-copy h2, .touring-page .feature-copy h2{
+  text-align:center; margin:0 0 34px; text-shadow:0 2px 14px rgba(0,0,0,.95)
+}
+.booking-page .services, .touring-page .services{width:100%;margin:0;padding:0;list-style:none}
+.booking-page .services li, .touring-page .services li{
+  width:min(48%,580px); padding:23px 26px 24px; margin:0 0 20px;
+  border:1px solid rgba(217,181,104,.48); border-radius:12px;
+  background:rgba(3,3,3,.76); box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 0 22px rgba(217,181,104,.035);
+  backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+  text-align:left; text-shadow:0 2px 9px rgba(0,0,0,.98)
+}
+.booking-page .services li:nth-child(odd), .touring-page .services li:nth-child(odd){margin-right:auto}
+.booking-page .services li:nth-child(even), .touring-page .services li:nth-child(even){margin-left:auto;text-align:right}
+.booking-page .services strong, .touring-page .services strong{display:block;font-size:clamp(19px,2.1vw,22px);line-height:1.35;color:#f5d99e;margin-bottom:9px}
+.booking-page .services span, .touring-page .services span{display:block;font-size:16px;line-height:1.7;color:#f4eee3}
+@media(max-width:720px){
+ .booking-page .feature, .touring-page .touring-feature{margin:8px 0 58px;padding:0}
+ .booking-page .services li, .touring-page .services li{width:94%;padding:19px 20px 20px;margin-bottom:16px}
+ .booking-page .services li:nth-child(odd), .touring-page .services li:nth-child(odd){margin-left:0;margin-right:auto;text-align:left}
+ .booking-page .services li:nth-child(even), .touring-page .services li:nth-child(even){margin-left:auto;margin-right:0;text-align:right}
+ .booking-page .services strong, .touring-page .services strong{font-size:19px}
+ .booking-page .services span, .touring-page .services span{font-size:15px;line-height:1.65}
+}
+
+/* BOOKING: eigenständiges, hochwertiges Editorial-Raster – bewusst anders als TOURING */
+.booking-page .feature-copy h2{font-size:clamp(28px,3vw,36px);letter-spacing:.025em;margin-bottom:30px}
+.booking-page .services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;align-items:stretch}
+.booking-page .services li{width:100%;margin:0!important;min-height:168px;padding:24px 26px 26px;text-align:left!important;position:relative;overflow:hidden;border-radius:3px;border:1px solid rgba(226,185,112,.58);background:linear-gradient(135deg,rgba(9,8,7,.88),rgba(20,15,9,.78));box-shadow:0 16px 42px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,235,190,.07);}
+.booking-page .services li:nth-child(1){grid-column:1;transform:translateY(12px)}
+.booking-page .services li:nth-child(2){grid-column:2;transform:translateY(54px)}
+.booking-page .services li:nth-child(3){grid-column:1 / -1;min-height:132px;margin:18px 8% 8px!important;background:linear-gradient(100deg,rgba(8,7,6,.91),rgba(29,20,10,.82),rgba(8,7,6,.91))}
+.booking-page .services li:nth-child(4){grid-column:1;transform:translateY(-2px)}
+.booking-page .services li:nth-child(5){grid-column:2;transform:translateY(34px)}
+.booking-page .services li:before{content:counter(booking-step,decimal-leading-zero);counter-increment:booking-step;display:block;font-family:Georgia,serif;font-size:27px;line-height:1;color:rgba(222,181,105,.78);letter-spacing:.08em;margin-bottom:13px}
+.booking-page .services{counter-reset:booking-step}
+.booking-page .services li:after{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(180deg,rgba(246,211,148,.85),rgba(177,126,55,.15));}
+.booking-page .services li:nth-child(3):after{left:0;top:0;width:100%;height:2px}
+.booking-page .services strong{font-size:clamp(20px,2.2vw,24px);letter-spacing:.01em}
+.booking-page .services span{font-size:16px;line-height:1.65;max-width:58ch}
+@media(max-width:720px){
+ .booking-page .services{grid-template-columns:1fr;gap:14px}
+ .booking-page .services li,.booking-page .services li:nth-child(n){grid-column:1;transform:none;min-height:0;margin:0!important;padding:21px 21px 23px;text-align:left!important}
+ .booking-page .services li:nth-child(3){margin:0!important}
+ .booking-page .services li:before{font-size:23px;margin-bottom:10px}
+ .booking-page .services strong{font-size:20px}
+ .booking-page .services span{font-size:15px}
+}
+
+/* Eigenständiger Partnerschaftsbereich FlyMusic */
+.booking-page .partnership{
+  max-width:980px;margin:12px auto 76px;padding:34px clamp(22px,5vw,54px) 38px;
+  border:1px solid rgba(217,181,104,.48);border-radius:4px;
+  background:linear-gradient(135deg,rgba(5,5,5,.82),rgba(17,13,9,.72));
+  box-shadow:0 18px 54px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,235,190,.07);
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  text-align:center;
+}
+.booking-page .partnership-kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#d9b568;margin-bottom:12px}
+.booking-page .partnership h2{font-size:clamp(25px,3vw,34px);color:#f5d99e;letter-spacing:.025em;margin:0 0 24px;text-shadow:0 2px 12px #000}
+.booking-page .partner-logos{display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,54px);margin:0 auto 24px}
+.booking-page .partner-logo{display:flex;align-items:center;justify-content:center;width:min(34%,260px);height:112px}
+.booking-page .partner-logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.booking-page .ds-partner-logo img{max-width:230px}
+.booking-page .flymusic-partner-logo img{max-width:190px}
+.booking-page .partner-divider{height:66px;width:1px;background:linear-gradient(transparent,rgba(217,181,104,.75),transparent)}
+.booking-page .partnership-copy{max-width:720px;margin:0 auto;color:#f2eee6;font-size:16px;line-height:1.75;text-shadow:0 2px 8px #000}
+.booking-page .partnership-copy p{margin:0 0 12px}
+.booking-page .partnership-copy strong{color:#f5d99e}
+.booking-page .partnership-contact{display:flex;justify-content:center;gap:12px 28px;flex-wrap:wrap;margin-top:22px}
+.booking-page .partnership-contact a{color:#f5d99e;text-decoration:none;border-bottom:1px solid rgba(217,181,104,.55);padding-bottom:3px}
+.booking-page .partnership-contact a:hover{color:#fff}
+@media(max-width:600px){
+ .booking-page .partnership{padding:27px 18px 30px;margin:8px 0 54px}
+ .booking-page .partner-logos{gap:15px}
+ .booking-page .partner-logo{width:39%;height:84px}
+ .booking-page .ds-partner-logo img{max-width:150px}
+ .booking-page .flymusic-partner-logo img{max-width:130px}
+ .booking-page .partner-divider{height:50px}
+ .booking-page .partnership-copy{font-size:14px;line-height:1.7}
+ .booking-page .partnership-contact{flex-direction:column;align-items:center;gap:12px}
+}
+
+
+/* BOOKING: das abgestimmte klare Bühnenmotiv – ausschließlich die Bühne, ohne Künstler; dezente Lichtbewegung */
+.booking-stage-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#030303}
+.booking-stage-bg img{width:100%;height:100%;object-fit:cover;object-position:center center;opacity:.92;filter:brightness(.88) saturate(1.05);transform:scale(1.025)}
+.booking-stage-bg:after{content:"";position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 35%,rgba(244,205,137,.055) 47%,rgba(255,226,173,.12) 50%,rgba(244,205,137,.045) 53%,transparent 65%);mix-blend-mode:screen;animation:bookingRay 18s ease-in-out infinite alternate}
+@keyframes bookingRay{from{transform:translateX(-5%) rotate(-2deg);opacity:.48}to{transform:translateX(5%) rotate(2deg);opacity:.82}}
+@media(max-width:720px){.booking-stage-bg img{object-position:center center;opacity:.88}}
+@media(prefers-reduced-motion:reduce){.booking-stage-bg:after{animation:none}}
+
+</style></head><body class="booking-page"><div class="booking-stage-bg" aria-hidden="true"><img src="booking-stage-klar.jpg" alt=""></div><div class="booking-shade" aria-hidden="true"></div><canvas id="sparkles"></canvas><div class="site"><header><a class="brand" href="index.html"><img src="ds-mgmt-logo.png" alt="DS MGMT Original-Logo"></a></header><nav><a class="" href="index.html">Home</a><a class="active" href="booking.html">Booking</a><a class="" href="touring.html">Touring</a><a href="management.html">Management</a></nav><main><section class="hero"><div class="eyebrow">Artist Management</div><h1>BOOKING</h1><p class="lead">Künstlerbooking und Betreuung von Veranstaltungsanfragen.</p><div class="goldline"></div><p class="intro">Von der ersten Anfrage bis zur bestätigten Show – persönlich, verbindlich und professionell koordiniert.</p></section><section class="feature"><div class="feature-copy"><h2>Unser Leistungsbereich</h2><ul class="services">
+<li><strong>Künstlerbooking</strong><span>Koordination und Betreuung von Künstlerbuchungen für Veranstaltungen und Tourneen.</span></li>
+<li><strong>Betreuung von Veranstaltungsanfragen</strong><span>Bearbeitung und Abstimmung eingehender Anfragen rund um Künstlerauftritte.</span></li>
+<li><strong>Angebotserstellung & Vertragsverhandlungen</strong><span>Erstellung von Angeboten und Abstimmung der vertraglichen Vereinbarungen.</span></li>
+<li><strong>Terminvereinbarung & Showbestätigung</strong><span>Abstimmung von Auftrittsterminen und Bestätigung der vereinbarten Shows.</span></li>
+<li><strong>Pflege & Ausbau von Veranstalterkontakten</strong><span>Persönliche Kontaktpflege und nachhaltiger Ausbau bestehender Zusammenarbeit.</span></li>
+</ul></div></section>
+<section class="partnership" aria-labelledby="flymusic-title">
+  <div class="partnership-kicker">Zusammenarbeit &amp; Netzwerk</div>
+  <h2 id="flymusic-title">Starke Partnerschaft: FlyMusic</h2>
+  <div class="partner-logos">
+    <a class="partner-logo ds-partner-logo" href="index.html" aria-label="DS MGMT Startseite">
+      <img src="ds-mgmt-logo.png" alt="DS MGMT">
+    </a>
+    <span class="partner-divider" aria-hidden="true"></span>
+    <a class="partner-logo flymusic-partner-logo" href="https://www.flymusicgermany.de" target="_blank" rel="noopener noreferrer" aria-label="FlyMusic Germany Website">
+      <img src="flymusic-logo.png" alt="FlyMusic">
+    </a>
+  </div>
+  <div class="partnership-copy">
+    <p>Im Booking-Bereich verbindet DS MGMT und <strong>FlyMusic</strong> eine enge, praxisnahe Zusammenarbeit. Gemeinsam unterstützen wir die Abstimmung zwischen Künstlern und Veranstaltern – von eingehenden Booking-Anfragen über die Kommunikation bis zur konkreten Showvereinbarung.</p>
+    <p>Hinter FlyMusic stehen Künstler, die selbst auf Tournee unterwegs sind und die Anforderungen des Livegeschäfts aus eigener Erfahrung kennen.</p>
+    <p>Dieses Verständnis für die Perspektive und Wünsche der Künstler stärkt unsere Zusammenarbeit auf Augenhöhe. So können wir Anfragen mit kurzen Wegen, persönlichem Austausch und einem gemeinsamen Blick für passende Lösungen begleiten.</p>
+  </div>
+  <div class="partnership-contact">
+    <a href="https://www.flymusicgermany.de" target="_blank" rel="noopener noreferrer">www.flymusicgermany.de</a>
+    <a href="mailto:info@flymusicgermany.de">info@flymusicgermany.de</a>
+  </div>
+</section>
+
+<a class="back" href="index.html">← Zurück zur Übersicht</a></main><footer>DS MGMT · <a href="mailto:info@dsmgmt.de">info@dsmgmt.de</a><br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="bildnachweise.html">Bildnachweise</a></footer></div><script src="stars.js"></script></body></html>
