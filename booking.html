@@ -62,10 +62,69 @@
  .booking-page .services strong{font-size:20px}
  .booking-page .services span{font-size:15px}
 }
+
+/* Eigenständiger Partnerschaftsbereich FlyMusic */
+.booking-page .partnership{
+  max-width:980px;margin:12px auto 76px;padding:34px clamp(22px,5vw,54px) 38px;
+  border:1px solid rgba(217,181,104,.48);border-radius:4px;
+  background:linear-gradient(135deg,rgba(5,5,5,.82),rgba(17,13,9,.72));
+  box-shadow:0 18px 54px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,235,190,.07);
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  text-align:center;
+}
+.booking-page .partnership-kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#d9b568;margin-bottom:12px}
+.booking-page .partnership h2{font-size:clamp(25px,3vw,34px);color:#f5d99e;letter-spacing:.025em;margin:0 0 24px;text-shadow:0 2px 12px #000}
+.booking-page .partner-logos{display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,54px);margin:0 auto 24px}
+.booking-page .partner-logo{display:flex;align-items:center;justify-content:center;width:min(34%,260px);height:112px}
+.booking-page .partner-logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.booking-page .ds-partner-logo img{max-width:230px}
+.booking-page .flymusic-partner-logo img{max-width:190px}
+.booking-page .partner-divider{height:66px;width:1px;background:linear-gradient(transparent,rgba(217,181,104,.75),transparent)}
+.booking-page .partnership-copy{max-width:720px;margin:0 auto;color:#f2eee6;font-size:16px;line-height:1.75;text-shadow:0 2px 8px #000}
+.booking-page .partnership-copy p{margin:0 0 12px}
+.booking-page .partnership-copy strong{color:#f5d99e}
+.booking-page .partnership-contact{display:flex;justify-content:center;gap:12px 28px;flex-wrap:wrap;margin-top:22px}
+.booking-page .partnership-contact a{color:#f5d99e;text-decoration:none;border-bottom:1px solid rgba(217,181,104,.55);padding-bottom:3px}
+.booking-page .partnership-contact a:hover{color:#fff}
+@media(max-width:600px){
+ .booking-page .partnership{padding:27px 18px 30px;margin:8px 0 54px}
+ .booking-page .partner-logos{gap:15px}
+ .booking-page .partner-logo{width:39%;height:84px}
+ .booking-page .ds-partner-logo img{max-width:150px}
+ .booking-page .flymusic-partner-logo img{max-width:130px}
+ .booking-page .partner-divider{height:50px}
+ .booking-page .partnership-copy{font-size:14px;line-height:1.7}
+ .booking-page .partnership-contact{flex-direction:column;align-items:center;gap:12px}
+}
+
 </style></head><body class="booking-page"><div class="booking-video-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="DS-MGMT-Booking-Buehnenvideo.mp4" type="video/mp4"></video></div><div class="booking-shade" aria-hidden="true"></div><canvas id="sparkles"></canvas><div class="site"><header><a class="brand" href="index.html"><img src="ds-mgmt-logo.png" alt="DS MGMT Original-Logo"></a></header><nav><a class="" href="index.html">Home</a><a class="active" href="booking.html">Booking</a><a class="" href="touring.html">Touring</a></nav><main><section class="hero"><div class="eyebrow">Artist Management</div><h1>BOOKING</h1><p class="lead">Künstlerbooking und Betreuung von Veranstaltungsanfragen.</p><div class="goldline"></div><p class="intro">Von der ersten Anfrage bis zur bestätigten Show – persönlich, verbindlich und professionell koordiniert.</p></section><section class="feature"><div class="feature-copy"><h2>Unser Leistungsbereich</h2><ul class="services">
 <li><strong>Künstlerbooking</strong><span>Koordination und Betreuung von Künstlerbuchungen für Veranstaltungen und Tourneen.</span></li>
 <li><strong>Betreuung von Veranstaltungsanfragen</strong><span>Bearbeitung und Abstimmung eingehender Anfragen rund um Künstlerauftritte.</span></li>
 <li><strong>Angebotserstellung & Vertragsverhandlungen</strong><span>Erstellung von Angeboten und Abstimmung der vertraglichen Vereinbarungen.</span></li>
 <li><strong>Terminvereinbarung & Showbestätigung</strong><span>Abstimmung von Auftrittsterminen und Bestätigung der vereinbarten Shows.</span></li>
 <li><strong>Pflege & Ausbau von Veranstalterkontakten</strong><span>Persönliche Kontaktpflege und nachhaltiger Ausbau bestehender Zusammenarbeit.</span></li>
-</ul></div></section><a class="back" href="index.html">← Zurück zur Übersicht</a></main><footer>DS MGMT · <a href="mailto:info@dsmgmt.de">info@dsmgmt.de</a><br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="bildnachweise.html">Bildnachweise</a></footer></div><script src="stars.js"></script></body></html>
+</ul></div></section>
+<section class="partnership" aria-labelledby="flymusic-title">
+  <div class="partnership-kicker">Zusammenarbeit &amp; Netzwerk</div>
+  <h2 id="flymusic-title">Starke Partnerschaft: FlyMusic</h2>
+  <div class="partner-logos">
+    <a class="partner-logo ds-partner-logo" href="index.html" aria-label="DS MGMT Startseite">
+      <img src="ds-mgmt-logo.png" alt="DS MGMT">
+    </a>
+    <span class="partner-divider" aria-hidden="true"></span>
+    <a class="partner-logo flymusic-partner-logo" href="https://flymusicgermany.de" target="_blank" rel="noopener noreferrer" aria-label="FlyMusic Germany Website">
+      <img src="flymusic-logo.png" alt="FlyMusic">
+    </a>
+  </div>
+  <div class="partnership-copy">
+    <p>Im Booking-Bereich arbeiten wir eng mit <strong>FlyMusic</strong> zusammen.</p>
+    <p>Hinter FlyMusic stehen Künstler, die selbst auf Tournee unterwegs sind und die Anforderungen des Touralltags aus eigener Erfahrung kennen.</p>
+    <p>Diese besondere Nähe zur Künstlerwelt schafft eine Zusammenarbeit auf Augenhöhe. Durch den direkten Austausch und das Verständnis für die Wünsche und Bedürfnisse von Künstlern gestalten wir Booking mit einem besonderen Blick für beide Seiten – professionell, persönlich und nah an der Praxis.</p>
+  </div>
+  <div class="partnership-contact">
+    <a href="https://flymusicgermany.de" target="_blank" rel="noopener noreferrer">flymusicgermany.de</a>
+    <a href="mailto:info@flymusicgermany.de">info@flymusicgermany.de</a>
+  </div>
+</section>
+
+<a class="back" href="index.html">← Zurück zur Übersicht</a></main><footer>DS MGMT · <a href="mailto:info@dsmgmt.de">info@dsmgmt.de</a><br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="bildnachweise.html">Bildnachweise</a></footer></div><script src="stars.js"></script></body></html>
