@@ -56,6 +56,56 @@
  .contact-mail{padding:5px}
 }
 @media(prefers-reduced-motion:reduce){.finanzen-page *{scroll-behavior:auto}}
+
+/* ARTIST FINANCES – responsive cinematic layout */
+.finanzen-page{background-image:url("finanzen-background.png");background-position:center center;background-size:cover;background-attachment:fixed}
+.finanzen-page:before{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.58) 58%,rgba(0,0,0,.38)),linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.62) 85%,#030303)}
+.finanzen-page nav{width:min(1240px,calc(100% - 44px));margin:12px auto 0;border:1px solid rgba(217,181,104,.58);border-radius:16px;background:rgba(10,12,16,.48);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:13px 18px;gap:clamp(12px,3vw,42px)}
+.finanzen-page nav a{padding:9px 10px;border-radius:8px;transition:background .25s,border-color .25s}
+.finanzen-page nav a:hover,.finanzen-page nav a.active{background:rgba(217,181,104,.10);outline:1px solid rgba(217,181,104,.32)}
+.finanzen-page .hero{padding-top:clamp(34px,5vw,56px)}
+.finance-point{padding:10px 12px;border:1px solid rgba(217,181,104,.24);border-radius:12px;background:rgba(0,0,0,.28)}
+.bilvo-panel{padding:24px;border:1px solid rgba(217,181,104,.7);border-radius:20px;background:linear-gradient(135deg,rgba(5,7,10,.78),rgba(10,15,23,.64));box-shadow:0 12px 40px rgba(0,0,0,.24)}
+.bilvo-logo-wrap{background:transparent;border-radius:0;padding:0;width:210px;height:80px}
+.bilvo-logo-wrap img{object-fit:contain}
+.bilvo-url{display:none!important}
+.bilvo-button{min-width:min(100%,360px)}
+.finanzen-contact .contact-link{border-radius:12px;background:rgba(0,0,0,.28);line-height:1.55}
+@media(max-width:760px){
+ .finanzen-page{background-image:url("finanzen-background-mobile.jpg");background-position:center top;background-size:cover;background-attachment:fixed}
+ .finanzen-page:before{position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.60),rgba(0,0,0,.78) 44%,rgba(0,0,0,.88))}
+ .finanzen-page nav{width:calc(100% - 24px);margin:10px auto 0;padding:9px 8px;gap:5px 8px;border-radius:13px;justify-content:center}
+ .finanzen-page nav a{font-size:10px;letter-spacing:.11em;padding:8px 7px;border:1px solid rgba(217,181,104,.20);background:rgba(0,0,0,.18)}
+ .finanzen-page .hero{padding:34px 0 24px}
+ .finanzen-page h1{font-size:clamp(36px,10vw,54px);line-height:1.05;letter-spacing:.04em}
+ .finanzen-layout{gap:24px;margin-bottom:32px}
+ .finanzen-left{padding-bottom:22px}
+ .finance-points{gap:12px}
+ .finance-point{grid-template-columns:48px 1fr;gap:12px;padding:12px 10px}
+ .finance-icon{width:44px;height:44px}
+ .bilvo-panel{padding:18px 15px;border-radius:16px}
+ .bilvo-brand{justify-content:center;margin-bottom:10px}
+ .bilvo-logo-wrap{width:190px;height:66px}
+ .bilvo-panel h2{text-align:center;font-size:15px;letter-spacing:.13em}
+ .bilvo-panel p{font-size:14px;line-height:1.65}
+ .bilvo-list li{font-size:14px}
+ .bilvo-button{width:100%;padding:0 12px;min-height:54px;font-size:13px;letter-spacing:.09em}
+ .bilvo-meta{gap:12px;flex-direction:column}
+ .finanzen-contact{padding:24px 0 38px;gap:13px}
+ .finanzen-contact .contact-link{width:100%}
+}
+
+
+@keyframes financeReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.finanzen-page .finanzen-layout,.finanzen-page .finanzen-contact{opacity:0;animation:financeReveal 1.05s ease-out 1.45s both}
+.finanzen-page .finance-point{opacity:0;animation:financeReveal .9s ease-out both}
+.finanzen-page .finance-point:nth-child(1){animation-delay:1.75s}
+.finanzen-page .finance-point:nth-child(2){animation-delay:1.95s}
+.finanzen-page .finance-point:nth-child(3){animation-delay:2.15s}
+.finanzen-page .bilvo-panel{opacity:0;animation:financeReveal 1.1s ease-out 2.35s both}
+.finanzen-page .finanzen-contact{animation-delay:2.75s}
+@media(prefers-reduced-motion:reduce){.finanzen-page .finanzen-layout,.finanzen-page .finanzen-contact,.finanzen-page .finance-point,.finanzen-page .bilvo-panel{opacity:1!important;transform:none!important;animation:none!important}}
+
 </style>
 </head>
 <body class="finanzen-page">
@@ -72,23 +122,23 @@
 </section>
 <section class="finanzen-layout">
 <div class="finanzen-left">
-<p class="intro-copy">Eine erfolgreiche Karriere braucht nicht nur gute Musik, sondern auch klare Strukturen im finanziellen Alltag. DS MGMT unterstützt Künstler dabei, Einnahmen, Ausgaben und geschäftliche Abläufe im Blick zu behalten – praxisnah und abgestimmt auf die Anforderungen des Musikbusiness.</p>
+<p class="intro-copy">Eine erfolgreiche Karriere braucht neben guter Musik auch einen klaren Überblick über den finanziellen Alltag. DS MGMT stellt mit Bilvo eine speziell für Musiker entwickelte Buchhaltungs-App vor und unterstützt Künstler dabei, die App für ihre finanzielle Organisation eigenständig zu nutzen.</p>
 <div class="finance-points">
-<div class="finance-point"><div class="finance-icon">▥</div><div><strong>FINANZIELLE ORGANISATION</strong><span>Überblick über Einnahmen, Ausgaben und laufende Projekte.</span></div></div>
-<div class="finance-point"><div class="finance-icon">▱</div><div><strong>VORBEREITUNG &amp; STRUKTUR</strong><span>Unterstützung bei der Organisation und Aufbereitung steuerrelevanter Unterlagen.</span></div></div>
-<div class="finance-point"><div class="finance-icon">♫</div><div><strong>FÜR MUSIKER ENTWICKELT</strong><span>Praxisnah und auf die Realität im Musikbusiness abgestimmt.</span></div></div>
+<div class="finance-point"><div class="finance-icon">▥</div><div><strong>FINANZIELLE ORGANISATION</strong><span>Bilvo ordnet Einnahmen und Ausgaben aus dem Musikeralltag übersichtlich.</span></div></div>
+<div class="finance-point"><div class="finance-icon">▱</div><div><strong>VORBEREITUNG &amp; STRUKTUR</strong><span>Belege per Foto erfassen und Rechnungen direkt in der App erstellen.</span></div></div>
+<div class="finance-point"><div class="finance-icon">♫</div><div><strong>FÜR MUSIKER ENTWICKELT</strong><span>Auf Gagen, GEMA, Streaming, Merch und Fahrten zum Gig abgestimmt.</span></div></div>
 </div>
 </div>
 <div class="bilvo-panel">
 <div class="bilvo-brand"><div class="bilvo-logo-wrap"><img src="bilvo-logo.png" alt="Bilvo Logo"></div></div>
 <h2>BUCHHALTUNG FÜR MUSIKER</h2>
-<p>Bilvo bringt die typischen Einnahmen und Ausgaben aus dem Musikeralltag an einem Ort zusammen. Belege fotografieren, Rechnungen erstellen und Gagen, GEMA, Streaming, Merch und Fahrtkosten übersichtlich verwalten. Die App hilft dir außerdem dabei, Beträge den passenden Zeilen deiner Steuererklärung zuzuordnen und deine Unterlagen übersichtlich vorzubereiten. Bilvo ist eine Organisations- und Buchhaltungs-App, keine Steuerberatung.</p>
+<p>Gagen, GEMA, Streaming, Merch und Fahrten zum Gig: Bilvo sortiert Einnahmen und Ausgaben so, wie sie im Musikeralltag anfallen. Belege lassen sich einfach per Foto erfassen, Rechnungen werden direkt in der App erstellt. Am Jahresende werden die steuerlich relevanten Daten ans Finanzamt übermittelt. Bilvo ist eine Organisations- und Buchhaltungs-App – keine Steuerberatung.</p>
 <ul class="bilvo-list">
-<li>Belege per Foto erfassen</li><li>Rechnungen direkt in der App erstellen</li><li>Gagen, GEMA und Streaming im Blick</li><li>Merch und Fahrtkosten übersichtlich verwalten</li><li>Für Mac, Windows und iPhone</li>
+<li>Belege per Foto erfassen</li><li>Rechnungen werden direkt in der App erstellt</li><li>Gagen, GEMA und Streaming im Blick</li><li>Merch und Fahrtkosten übersichtlich verwalten</li><li>Für Mac, Windows und iPhone</li>
 </ul>
 <a class="bilvo-button" href="https://bilvo.eu/?ref=dilara" target="_blank" rel="noopener noreferrer">BILVO ENTDECKEN&nbsp; ↗</a>
 <a class="bilvo-url" href="https://bilvo.eu/?ref=dilara" target="_blank" rel="noopener noreferrer">bilvo.eu/?ref=dilara</a>
-<div class="bilvo-meta"><span class="date">Start: 04.02.2027</span><span class="price">25 € im Monat, monatlich kündbar</span></div>
+<div class="bilvo-meta"><span class="date">Start: 04.02.2027</span><span class="price">25 € pro Monat</span></div>
 </div>
 </section>
 <section class="finanzen-contact">
