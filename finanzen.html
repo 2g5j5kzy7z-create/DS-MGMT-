@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030405">
+<meta name="description" content="Artist Finances by DS MGMT: finanzielle Organisation für Künstler und Bilvo – die Buchhaltungs-App für Musiker.">
+<title>Artist Finances | DS MGMT</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.finanzen-page{position:relative;isolation:isolate;min-height:100vh;background:#030405 url("finanzen-background.png") center center/cover fixed no-repeat;overflow-x:hidden}
+.finanzen-page:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.48) 55%,rgba(0,0,0,.25)),linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.54) 82%,#030303)}
+.finanzen-page #sparkles{z-index:1;opacity:.48}.finanzen-page .site{position:relative;z-index:2}
+.finanzen-page main{width:min(1240px,calc(100% - 44px))}
+.finanzen-page .hero{padding:clamp(38px,6vw,65px) 0 24px;text-align:left}
+.finanzen-page .hero .eyebrow,.finanzen-page .hero h1,.finanzen-page .hero .lead{margin-left:0;text-align:left}
+.finanzen-page h1{font-size:clamp(42px,6vw,70px)}
+.finanzen-page .goldline{margin:22px 0}
+.finanzen-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(26px,4vw,58px);align-items:start;margin:5px 0 54px}
+.finanzen-left{padding:0 28px 0 0;border-right:1px solid rgba(217,181,104,.7)}
+.finanzen-left .intro-copy{font-size:15px;line-height:1.8;color:#f0e9df;margin:0 0 28px}
+.finance-points{display:grid;gap:18px}
+.finance-point{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center}
+.finance-icon{width:50px;height:50px;border:1px solid #d9b568;border-radius:50%;display:grid;place-items:center;color:#e7bd6e;font-size:23px}
+.finance-point strong{display:block;color:#f5d99e;letter-spacing:.08em;font-size:15px;margin-bottom:5px}
+.finance-point span{display:block;color:#eee7dd;font-size:14px;line-height:1.6}
+.bilvo-panel{padding:4px 0 0}
+.bilvo-brand{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.bilvo-logo-wrap{background:#fff;border-radius:8px;padding:8px 13px;width:210px;height:82px;display:flex;align-items:center;justify-content:center}
+.bilvo-logo-wrap img{width:100%;height:100%;object-fit:contain}
+.bilvo-panel h2{font-size:18px;font-weight:400;letter-spacing:.2em;color:#f7f0e5;margin:0 0 13px}
+.bilvo-panel p{font-size:14px;line-height:1.75;color:#f0e9df;margin:0 0 17px}
+.bilvo-list{list-style:none;padding:0;margin:18px 0 23px}
+.bilvo-list li{font-size:14px;line-height:1.55;color:#f3eee6;margin:8px 0}
+.bilvo-list li:before{content:"✓";color:#e8bc69;font-size:19px;font-weight:bold;margin-right:12px}
+.bilvo-button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:4px;background:linear-gradient(180deg,#f6d58f,#bd8735);color:#17120a;text-decoration:none;font-weight:bold;letter-spacing:.13em;box-shadow:0 8px 26px rgba(0,0,0,.32);transition:transform .2s,filter .2s}
+.bilvo-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.bilvo-url{display:block;color:#f2e8d6;text-decoration:none;margin-top:10px;font-size:14px}
+.bilvo-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:20px;color:#f1e8d8;font-size:14px}
+.bilvo-meta span:before{color:#e4b85f;margin-right:9px}
+.bilvo-meta .date:before{content:"▦"}.bilvo-meta .price:before{content:"◉"}
+.finanzen-contact{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px;align-items:center;border-top:1px solid rgba(217,181,104,.7);padding:24px 0 48px}
+.finanzen-contact h2{font-size:17px;letter-spacing:.18em;color:#f3d99e;margin:0 0 9px}
+.finanzen-contact p{color:#eee7dd;font-size:14px;line-height:1.65;margin:0}
+.contact-link{color:#f4d99e;text-decoration:none;border:1px solid rgba(217,181,104,.8);padding:13px 15px;text-align:center;letter-spacing:.08em;font-size:13px}
+.contact-link:hover{background:rgba(217,181,104,.12)}
+.contact-mail{color:#f4d99e;text-decoration:none;text-align:center;font-size:16px}
+@media(max-width:760px){
+ .finanzen-page{background-attachment:scroll;background-position:center top}
+ .finanzen-page:before{position:absolute;background:linear-gradient(180deg,rgba(0,0,0,.48),rgba(0,0,0,.78) 42%,rgba(0,0,0,.88))}
+ .finanzen-page main{width:calc(100% - 34px)}
+ .finanzen-page .hero{padding-top:38px}
+ .finanzen-layout{grid-template-columns:1fr;gap:30px}
+ .finanzen-left{border-right:0;border-bottom:1px solid rgba(217,181,104,.6);padding:0 0 28px}
+ .bilvo-logo-wrap{width:190px;height:72px}
+ .finanzen-contact{grid-template-columns:1fr;gap:16px;text-align:center}
+ .contact-mail{padding:5px}
+}
+@media(prefers-reduced-motion:reduce){.finanzen-page *{scroll-behavior:auto}}
+</style>
+</head>
+<body class="finanzen-page">
+<canvas id="sparkles" aria-hidden="true"></canvas>
+<div class="site">
+<header><a class="brand" href="index.html"><img src="ds-mgmt-logo.png" alt="DS MGMT Original-Logo"></a></header>
+<nav>
+<a href="index.html">Home</a><a href="booking.html">Booking</a><a href="touring.html">Touring</a><a href="management.html">Management</a><a class="active" href="finanzen.html">Artist Finances</a>
+</nav>
+<main>
+<section class="hero">
+<div class="eyebrow">Artist Services</div><h1>ARTIST FINANCES</h1>
+<p class="lead">Organisation. Überblick. Planung.</p><div class="goldline"></div>
+</section>
+<section class="finanzen-layout">
+<div class="finanzen-left">
+<p class="intro-copy">Eine erfolgreiche Karriere braucht nicht nur gute Musik, sondern auch klare Strukturen im finanziellen Alltag. DS MGMT unterstützt Künstler dabei, Einnahmen, Ausgaben und geschäftliche Abläufe im Blick zu behalten – praxisnah und abgestimmt auf die Anforderungen des Musikbusiness.</p>
+<div class="finance-points">
+<div class="finance-point"><div class="finance-icon">▥</div><div><strong>FINANZIELLE ORGANISATION</strong><span>Überblick über Einnahmen, Ausgaben und laufende Projekte.</span></div></div>
+<div class="finance-point"><div class="finance-icon">▱</div><div><strong>VORBEREITUNG &amp; STRUKTUR</strong><span>Unterstützung bei der Organisation und Aufbereitung steuerrelevanter Unterlagen.</span></div></div>
+<div class="finance-point"><div class="finance-icon">♫</div><div><strong>FÜR MUSIKER ENTWICKELT</strong><span>Praxisnah und auf die Realität im Musikbusiness abgestimmt.</span></div></div>
+</div>
+</div>
+<div class="bilvo-panel">
+<div class="bilvo-brand"><div class="bilvo-logo-wrap"><img src="bilvo-logo.png" alt="Bilvo Logo"></div></div>
+<h2>BUCHHALTUNG FÜR MUSIKER</h2>
+<p>Bilvo bringt die typischen Einnahmen und Ausgaben aus dem Musikeralltag an einem Ort zusammen. Belege fotografieren, Rechnungen erstellen und Gagen, GEMA, Streaming, Merch und Fahrtkosten übersichtlich verwalten. Die App hilft dir außerdem dabei, Beträge den passenden Zeilen deiner Steuererklärung zuzuordnen und deine Unterlagen übersichtlich vorzubereiten. Bilvo ist eine Organisations- und Buchhaltungs-App, keine Steuerberatung.</p>
+<ul class="bilvo-list">
+<li>Belege per Foto erfassen</li><li>Rechnungen direkt in der App erstellen</li><li>Gagen, GEMA und Streaming im Blick</li><li>Merch und Fahrtkosten übersichtlich verwalten</li><li>Für Mac, Windows und iPhone</li>
+</ul>
+<a class="bilvo-button" href="https://bilvo.eu/?ref=dilara" target="_blank" rel="noopener noreferrer">BILVO ENTDECKEN&nbsp; ↗</a>
+<a class="bilvo-url" href="https://bilvo.eu/?ref=dilara" target="_blank" rel="noopener noreferrer">bilvo.eu/?ref=dilara</a>
+<div class="bilvo-meta"><span class="date">Start: 04.02.2027</span><span class="price">25 € im Monat, monatlich kündbar</span></div>
+</div>
+</section>
+<section class="finanzen-contact">
+<div><h2>FRAGEN ODER INTERESSE?</h2><p>Du möchtest mehr über Bilvo erfahren oder wissen, wie DS MGMT dich bei der finanziellen Organisation unterstützen kann?</p></div>
+<a class="contact-link" href="mailto:info@bilvo.eu?subject=Frage%20zu%20Bilvo">BILVO KONTAKTIEREN<br>info@bilvo.eu</a>
+<a class="contact-mail" href="mailto:info@dsmgmt.de?subject=Anfrage%20Artist%20Finances">DS MGMT · info@dsmgmt.de</a>
+</section>
+<a class="back" href="management.html">← Zurück zum Management</a>
+</main>
+<footer>DS MGMT · <a href="mailto:info@dsmgmt.de">info@dsmgmt.de</a><br><br><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="bildnachweise.html">Bildnachweise</a></footer>
+</div>
+<script src="stars.js"></script>
+</body></html>

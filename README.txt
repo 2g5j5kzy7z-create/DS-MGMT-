@@ -15,3 +15,5 @@ NEUE DESIGNANPASSUNG: Der Nightliner wurde etwas abgedunkelt (bei weiterhin gute
 Neue Seite MANAGEMENT: management.html. Navigation umfasst Home, Booking, Touring und Management. Die Management-Leistungsbereiche lassen sich einzeln aufklappen. FlyMusic-Partnerschaft ist auf Booking und Touring mit jeweils eigener Beschreibung eingebunden.
 
 HINTERGRUND-KORREKTUR: Der vorhandene Booking-Buehnenhintergrund (Video) bleibt unveraendert erhalten. Der Management-Lounge-Hintergrund ist jetzt durch eine sanftere Abdunklung deutlich sichtbarer, waehrend die Textbereiche lesbar bleiben.
+
+Neue Unterseite: finanzen.html (sichtbarer Seitentitel und Navigation: ARTIST FINANCES). In der Navigation aller Seiten ergänzt. Bilvo-Logo, Kontaktlinks und Finanz-Hintergrundbild ergänzt. Sitemap um finanzen.html erweitert.
